@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AB-731 Study Hub | Microsoft Azure AI Engineer</title>
+  <meta name="description" content="Professional AB-731 study plan with learning roadmap, labs, GitHub resources, video recommendations, and exam preparation strategy." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: rgba(255,255,255,0.08);
+      --surface-strong: rgba(255,255,255,0.12);
+      --text: #e5eefc;
+      --muted: #b9c7df;
+      --accent: #4cc2ff;
+      --accent-2: #8b5cf6;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --max: 1240px;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(76,194,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 24%),
+        linear-gradient(180deg, #0b1220 0%, #101a2f 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      background: rgba(11,18,32,0.78);
+      border-bottom: 1px solid var(--border);
+      z-index: 40;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 72px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(76,194,255,0.3);
+      border-radius: 999px;
+      color: #d8f3ff;
+      background: rgba(76,194,255,0.08);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    h3 { font-size: 1.15rem; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 820px;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2eaadc);
+      color: #051420;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .stats-card {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-head p { color: var(--muted); max-width: 760px; margin: 0; }
+
+    .grid-3, .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    ul.clean {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .week-number {
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(76,194,255,0.16), rgba(139,92,246,0.16));
+      border: 1px solid var(--border);
+      text-align: center;
+      padding: 18px 10px;
+      font-weight: 800;
+      color: #dff7ff;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .check-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #032311;
+      background: var(--success);
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .resource {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .resource small { color: var(--muted); display: block; margin-top: 6px; }
+
+    .footer {
+      padding: 38px 0 54px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .week {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        align-items: flex-start;
+        padding: 14px 0;
+        flex-direction: column;
+      }
+      .hero-card, .stats-card, .card { padding: 20px; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>
+          <div>AB-731 Study Hub</div>
+          <small style="color: var(--muted); font-weight: 600;">Azure AI Engineer exam readiness plan</small>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#roadmap">Roadmap</a>
+        <a href="#topics">Topics</a>
+        <a href="#courses">Courses</a>
+        <a href="#videos">Videos</a>
+        <a href="#repos">GitHub</a>
+        <a href="#labs">Labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="panel hero-card">
+          <div class="eyebrow">Professional exam prep portal</div>
+          <h1>Prepare for Microsoft Azure AB-731 with a structured, executive-quality study plan.</h1>
+          <p class="lead">
+            This GitHub Pages site is designed as a high-quality study companion for the Azure AI Engineer journey. It combines a topic-by-topic roadmap, curated learning resources, lab guidance, GitHub practice repositories, and a repeatable weekly execution plan.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Study roadmap</span>
+            <span class="badge">Curated courses</span>
+            <span class="badge">Video playlist strategy</span>
+            <span class="badge">Labs and hands-on work</span>
+            <span class="badge">Revision checkpoints</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#roadmap">Start the 8-week plan</a>
+            <a class="btn btn-secondary" href="#labs">Open lab resources</a>
+          </div>
+        </div>
+        <aside class="panel stats-card">
+          <div>
+            <h3>Preparation snapshot</h3>
+            <p style="color: var(--muted); margin: 0;">Use this as your single command center for theory, labs, revision, and mock preparation.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <strong>8</strong>
+              <span>Weeks structured plan</span>
+            </div>
+            <div class="stat">
+              <strong>6+</strong>
+              <span>Major topic domains</span>
+            </div>
+            <div class="stat">
+              <strong>10+</strong>
+              <span>Recommended resource tracks</span>
+            </div>
+            <div class="stat">
+              <strong>Hands-on</strong>
+              <span>Labs, repos, demos, practice</span>
+            </div>
+          </div>
+          <div class="resource" style="margin-top: 2px;">
+            <strong>Recommended study rhythm</strong>
+            <small>Weekdays: 60–90 minutes | Weekends: 3–4 hours of labs + revision + notes.</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Coverage map: all major topic areas</h2>
+            <p>Organize your preparation into capability clusters so you can study like an architect, not just memorize like a test taker.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Azure AI fundamentals</h3>
+            <ul class="clean">
+              <li>Azure AI services overview</li>
+              <li>Responsible AI concepts</li>
+              <li>Azure resource architecture and governance basics</li>
+              <li>Identity, keys, endpoints, and deployment models</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>2. Azure AI Foundry / Azure OpenAI concepts</h3>
+            <ul class="clean">
+              <li>Foundation models and use cases</li>
+              <li>Prompt engineering fundamentals</li>
+              <li>Chat, embeddings, image and multimodal concepts</li>
+              <li>Safety, content filtering, and orchestration patterns</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>3. Intelligent applications design</h3>
+            <ul class="clean">
+              <li>RAG architectures</li>
+              <li>Vector search concepts</li>
+              <li>Document ingestion, chunking, grounding, evaluation</li>
+              <li>Conversation memory and agentic patterns</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>4. AI service integration</h3>
+            <ul class="clean">
+              <li>Speech, Language, Vision, Document Intelligence</li>
+              <li>Real-world integration scenarios</li>
+              <li>API-first implementation patterns</li>
+              <li>Security and cost-aware architecture decisions</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>5. Solution operations</h3>
+            <ul class="clean">
+              <li>Monitoring, logging, evaluation, and optimization</li>
+              <li>Deployment lifecycle and environment strategy</li>
+              <li>Performance tuning and cost management</li>
+              <li>Governance, compliance, and lifecycle management</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>6. Exam strategy</h3>
+            <ul class="clean">
+              <li>Scenario-based reasoning</li>
+              <li>Architecture tradeoff questions</li>
+              <li>Hands-on familiarity with portals and SDK concepts</li>
+              <li>Timed revision, weak-area tracking, and practice loops</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>8-week professional study plan</h2>
+            <p>Designed for a working professional preparing consistently while building practical intuition.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="week">
+            <div class="week-number">Week 1</div>
+            <div>
+              <h3>Orientation and fundamentals</h3>
+              <p>Understand the exam objective areas, Azure AI portfolio, core service categories, responsible AI, and Azure setup.</p>
+              <div class="badge-row">
+                <span class="badge">Read official skills outline</span>
+                <span class="badge">Create study notes template</span>
+                <span class="badge">Set up Azure sandbox/subscription</span>
+              </div>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 2</div>
+            <div>
+              <h3>Prompt engineering and generative AI concepts</h3>
+              <p>Cover prompt patterns, grounding, system prompts, evaluation basics, model selection awareness, and safety concepts.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 3</div>
+            <div>
+              <h3>Build RAG understanding</h3>
+              <p>Study vector search, ingestion pipelines, chunking strategies, embeddings, retrieval quality, and hallucination mitigation.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 4</div>
+            <div>
+              <h3>Language, speech, vision, and document scenarios</h3>
+              <p>Map service capabilities to business use cases and know where each Azure AI service fits in solution design.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 5</div>
+            <div>
+              <h3>Architect intelligent applications</h3>
+              <p>Focus on application flows, orchestration, APIs, agents, security, auth, logging, and environment design.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 6</div>
+            <div>
+              <h3>Hands-on implementation week</h3>
+              <p>Run labs, clone sample repositories, deploy demos, and document what each component does and why.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 7</div>
+            <div>
+              <h3>Gap analysis and targeted revision</h3>
+              <p>Revisit weak areas, produce one-page summaries per topic, and practice explaining architectures out loud.</p>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-number">Week 8</div>
+            <div>
+              <h3>Final review and exam simulation</h3>
+              <p>Do timed practice, refine elimination strategy, rehearse scenario analysis, and focus on confidence building.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card" id="courses">
+          <h2>Best course tracks to consider</h2>
+          <p style="color: var(--muted);">Always prioritize the official Microsoft learning path first, then use commercial content for reinforcement and alternative explanations.</p>
+          <div class="resource-list">
+            <div class="resource">
+              <strong>Microsoft Learn official exam-aligned content</strong>
+              <small>Primary source of truth. Use this first for objective coverage, labs, and current product framing.</small>
+            </div>
+            <div class="resource">
+              <strong>Udemy: Azure AI Engineer / Azure OpenAI / Generative AI exam-prep style courses</strong>
+              <small>Choose the highest-rated, recently updated course specifically aligned to AB-731 or Azure AI Engineer generative AI solution design.</small>
+            </div>
+            <div class="resource">
+              <strong>Udemy: Azure OpenAI + AI Search + RAG implementation courses</strong>
+              <small>Use these to strengthen hands-on architecture understanding beyond memorization.</small>
+            </div>
+            <div class="resource">
+              <strong>Udemy: Prompt engineering for Azure OpenAI / enterprise GenAI</strong>
+              <small>Helpful for scenario-based reasoning and prompt quality intuition.</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="videos">
+          <h2>Best video categories to watch</h2>
+          <p style="color: var(--muted);">Prefer recent videos from Microsoft, Azure AI, and respected instructors that clearly cover services, architecture, and demonstrations.</p>
+          <div class="resource-list">
+            <div class="resource">
+              <strong>Microsoft Learn / Microsoft Azure YouTube</strong>
+              <small>Official exam updates, Azure AI service walkthroughs, Foundry, OpenAI, AI Search, and architecture sessions.</small>
+            </div>
+            <div class="resource">
+              <strong>Build / Ignite breakout sessions</strong>
+              <small>Excellent for deeper architecture context and real product workflows.</small>
+            </div>
+            <div class="resource">
+              <strong>Hands-on RAG tutorials</strong>
+              <small>Focus on Azure AI Search + OpenAI + document ingestion + grounding pipelines.</small>
+            </div>
+            <div class="resource">
+              <strong>Service-specific refreshers</strong>
+              <small>Speech, Language, Vision, and Document Intelligence videos for comparative understanding.</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card" id="repos">
+          <h2>Best GitHub resource categories for labs and reference</h2>
+          <div class="resource-list">
+            <div class="resource">
+              <strong>Azure-Samples organization</strong>
+              <small>Look for Azure OpenAI, Azure AI Search, RAG, app templates, and cognitive services demos.</small>
+            </div>
+            <div class="resource">
+              <strong>Microsoft Learning repositories</strong>
+              <small>Use official Microsoft lab repositories that map to Learn modules and workshop exercises.</small>
+            </div>
+            <div class="resource">
+              <strong>Azure Search / AI Search samples</strong>
+              <small>Essential for understanding retrieval, indexing, enrichment, and chat-on-your-data patterns.</small>
+            </div>
+            <div class="resource">
+              <strong>Azure OpenAI sample apps</strong>
+              <small>Review chat, embeddings, summarization, assistants/agents, and enterprise grounding examples.</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="labs">
+          <h2>Best hands-on lab strategy</h2>
+          <div class="checklist">
+            <div class="check">
+              <div class="check-icon">✓</div>
+              <div><strong>Start with Microsoft Learn exercises.</strong><br><span style="color: var(--muted);">Treat them as mandatory baseline labs for every objective area.</span></div>
+            </div>
+            <div class="check">
+              <div class="check-icon">✓</div>
+              <div><strong>Build one end-to-end mini project.</strong><br><span style="color: var(--muted);">A small RAG app using Azure AI Search + Azure OpenAI improves architecture recall significantly.</span></div>
+            </div>
+            <div class="check">
+              <div class="check-icon">✓</div>
+              <div><strong>Create your own comparison matrix.</strong><br><span style="color: var(--muted);">Document when to use Vision vs Document Intelligence vs Language vs Speech.</span></div>
+            </div>
+            <div class="check">
+              <div class="check-icon">✓</div>
+              <div><strong>Practice portal and resource setup.</strong><br><span style="color: var(--muted);">Know deployments, keys, endpoints, model connections, and search resources.</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card">
+          <h2>Recommended weekly deliverables</h2>
+          <ul class="clean">
+            <li>1 architecture summary note for the week</li>
+            <li>1 hands-on lab or guided walkthrough</li>
+            <li>1 comparison sheet of similar Azure AI services</li>
+            <li>1 revision block focused on weak areas</li>
+            <li>1 mock or self-test checkpoint every weekend</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Final exam readiness checklist</h2>
+          <ul class="clean">
+            <li>Can explain RAG flow end-to-end</li>
+            <li>Can identify the right Azure AI service for a scenario</li>
+            <li>Understands security, safety, and governance basics</li>
+            <li>Knows prompt engineering principles and limitations</li>
+            <li>Has completed official Learn exercises and reviewed notes twice</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container">
+        <div class="panel footer-card">
+          <h3>Important note</h3>
+          <p style="margin: 0;">This first release gives you a polished professional landing page and structured study framework. To make the recommendations truly best-in-class and current, the next enhancement should add verified official Microsoft Learn links, up-to-date YouTube sessions, selected Udemy course names, and direct GitHub lab repositories after live research and validation.</p>
+          <p style="margin: 0;">Repository: <a href="https://github.com/upendra25312/AB-731">upendra25312/AB-731</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
