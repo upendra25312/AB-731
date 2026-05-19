@@ -5,380 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AB-731 Executive Study Portal | Azure AI Engineer Preparation</title>
   <meta name="description" content="Executive-quality AB-731 study portal with a structured roadmap, architecture guidance, learning tracks, hands-on labs, and delivery-focused preparation for Microsoft Azure AI skills." />
-  <style>
-    :root {
-      --bg: #07111f;
-      --bg-soft: #0d1b2d;
-      --surface: rgba(255,255,255,0.08);
-      --surface-strong: rgba(255,255,255,0.12);
-      --text: #ebf3ff;
-      --muted: #b5c7e3;
-      --line: rgba(255,255,255,0.12);
-      --primary: #60a5fa;
-      --secondary: #22d3ee;
-      --accent: #8b5cf6;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --shadow: 0 22px 70px rgba(0,0,0,0.35);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --max: 1240px;
-    }
+  <link rel="stylesheet" href="styles.css" />
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(96,165,250,0.20), transparent 28%),
-        radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 24%),
-        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
-      line-height: 1.6;
-    }
-
-    a { color: var(--secondary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      width: min(calc(100% - 32px), var(--max));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(18px);
-      background: rgba(7,17,31,0.78);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      font-weight: 800;
-      box-shadow: var(--shadow);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.02rem;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .hero {
-      padding: 72px 0 42px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .panel, .card, .milestone, .week {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .panel {
-      border-radius: var(--radius-xl);
-      padding: 34px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(96,165,250,0.35);
-      background: rgba(96,165,250,0.12);
-      color: #dff0ff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    h1, h2, h3, h4 {
-      margin: 0 0 14px;
-      line-height: 1.15;
-    }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 5vw, 4.25rem);
-      max-width: 860px;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1.06rem;
-      max-width: 860px;
-      margin-bottom: 22px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 26px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      text-decoration: none;
-      opacity: 0.96;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--secondary), var(--primary));
-      color: #031321;
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,0.06);
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .badge {
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.06);
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin: 18px 0;
-    }
-
-    .stat {
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.7rem;
-      margin-bottom: 4px;
-    }
-
-    section {
-      padding: 24px 0;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
-    .section-head p,
-    .muted {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .grid-2, .grid-3, .grid-4 {
-      display: grid;
-      gap: 18px;
-    }
-
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-    .card {
-      border-radius: var(--radius-lg);
-      padding: 22px;
-    }
-
-    .card ul,
-    .week ul,
-    .panel ul {
-      margin: 12px 0 0;
-      padding-left: 18px;
-    }
-
-    .milestone {
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .week {
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .week-number {
-      border-radius: 16px;
-      text-align: center;
-      padding: 18px 10px;
-      background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(139,92,246,0.15));
-      border: 1px solid var(--line);
-      font-weight: 800;
-      color: #ddf8ff;
-    }
-
-    .checklist {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .check {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line);
-    }
-
-    .check-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--success);
-      color: #032115;
-      font-weight: 800;
-      flex: 0 0 auto;
-      margin-top: 2px;
-    }
-
-    .resource-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .resource {
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.05);
-    }
-
-    .resource small {
-      display: block;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .footer {
-      padding: 34px 0 54px;
-    }
-
-    .footer-note {
-      border-radius: var(--radius-xl);
-      padding: 26px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    @media (max-width: 1080px) {
-      .hero-grid, .grid-4, .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .nav {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 14px 0;
-      }
-
-      .panel, .card, .milestone {
-        padding: 20px;
-      }
-
-      .week {
-        grid-template-columns: 1fr;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
@@ -392,11 +20,14 @@
       </div>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#start-here">Start Here</a>
+        <a href="#pdca">PDCA</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#architecture">Architecture</a>
+        <a href="#progress">Progress</a>
         <a href="#labs">Labs</a>
         <a href="#resources">Resources</a>
-        <a href="#governance">Governance</a>
+        <a href="#act">Act</a>
       </nav>
     </div>
   </header>
@@ -415,6 +46,7 @@
           </p>
           <div class="badge-row">
             <span class="badge">Azure AI strategy</span>
+            <span class="badge">PDCA execution model</span>
             <span class="badge">Exam-aligned roadmap</span>
             <span class="badge">Architecture patterns</span>
             <span class="badge">Hands-on labs</span>
@@ -422,8 +54,9 @@
             <span class="badge">Executive-level framing</span>
           </div>
           <div class="actions">
-            <a class="btn btn-primary" href="#roadmap">Start the learning roadmap</a>
-            <a class="btn btn-secondary" href="#resources">Review resource strategy</a>
+            <a class="btn btn-primary" href="#start-here">Start here in 15 minutes</a>
+            <a class="btn btn-secondary" href="#resources">Open official references</a>
+            <a class="btn btn-secondary" href="#progress">Track this week's execution</a>
           </div>
         </div>
 
@@ -457,6 +90,52 @@
             <small>One architecture note, one service comparison sheet, one guided lab, and one short revision checkpoint.</small>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container trust-note">
+        <strong>Trust note:</strong> This is an independent AB-731 study portal maintained in GitHub.
+        Microsoft Learn and official Azure documentation remain the primary source of truth for exam scope, service behavior, and feature updates.
+      </div>
+    </section>
+
+    <section id="start-here">
+      <div class="container grid-2">
+        <article class="card">
+          <h2>Start here (guided onboarding)</h2>
+          <ol class="ordered">
+            <li><strong>Anchor on official scope:</strong> Open the AB-731 skills-measured page and map your current confidence.</li>
+            <li><strong>Create your study workspace:</strong> Keep notes, weekly outcomes, and architecture decisions in this repository.</li>
+            <li><strong>Set an 8-week cadence:</strong> Weekdays for concepts, weekends for labs and review.</li>
+            <li><strong>Run one weekly check:</strong> Record wins, risks, and next actions before moving forward.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn btn-primary" href="#pdca">Apply PDCA now</a>
+            <a class="btn btn-secondary" href="#roadmap">See weekly plan</a>
+          </div>
+        </article>
+        <article class="card" id="pdca">
+          <h2>PDCA method for AB-731 preparation</h2>
+          <div class="checklist">
+            <div class="check">
+              <div class="check-icon">P</div>
+              <div><strong>Plan:</strong> choose weekly objectives, expected outcomes, and evidence artifacts.</div>
+            </div>
+            <div class="check">
+              <div class="check-icon">D</div>
+              <div><strong>Do:</strong> complete guided labs, architecture notes, and one scenario comparison.</div>
+            </div>
+            <div class="check">
+              <div class="check-icon">C</div>
+              <div><strong>Check:</strong> self-score weak areas, review mistakes, and validate against official docs.</div>
+            </div>
+            <div class="check">
+              <div class="check-icon">A</div>
+              <div><strong>Act:</strong> adjust next-week priorities, backlog unresolved topics, and iterate.</div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -571,6 +250,49 @@
               <li>Pattern recognition from labs and architecture notes</li>
               <li>Confidence building through repetition and summarization</li>
             </ul>
+          </article>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Architecture decision guidance</h3>
+            <ul>
+              <li><strong>Language</strong> for text analysis/classification and conversational understanding.</li>
+              <li><strong>Speech</strong> for transcription, synthesis, and voice-enabled interactions.</li>
+              <li><strong>Vision</strong> for image/video understanding and visual feature extraction.</li>
+              <li><strong>Document Intelligence</strong> for forms, invoices, and document field extraction at scale.</li>
+              <li><strong>Azure AI Search + Azure OpenAI</strong> for enterprise RAG with grounding and citations.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Pattern choice: when to use what</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pattern</th>
+                    <th>Best for</th>
+                    <th>Tradeoff</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Prompt-only</td>
+                    <td>Fast prototypes with no enterprise knowledge base</td>
+                    <td>Higher hallucination risk for domain-specific Q&amp;A</td>
+                  </tr>
+                  <tr>
+                    <td>RAG</td>
+                    <td>Grounded responses using internal content and citations</td>
+                    <td>Needs ingestion, indexing, and evaluation discipline</td>
+                  </tr>
+                  <tr>
+                    <td>Workflow automation</td>
+                    <td>Deterministic multi-step business processes</td>
+                    <td>More orchestration complexity and integration overhead</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </article>
         </div>
       </div>
@@ -691,6 +413,57 @@
       </div>
     </section>
 
+    <section id="progress">
+      <div class="container grid-2">
+        <article class="card">
+          <h2>Progress tracker and study execution</h2>
+          <p class="muted">Use this as your weekly check gate before closing each cycle.</p>
+          <ul>
+            <li><strong>Status:</strong> Not started / In progress / Complete</li>
+            <li><strong>Evidence:</strong> lab link, notes link, architecture decision note</li>
+            <li><strong>Score:</strong> self-assessment out of 5 for confidence and explanation quality</li>
+            <li><strong>Risk log:</strong> unresolved concepts to revisit next cycle</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Measurable weekly deliverables</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deliverable</th>
+                  <th>Target</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Architecture note</td>
+                  <td>1 per week</td>
+                  <td>Markdown summary with tradeoffs</td>
+                </tr>
+                <tr>
+                  <td>Hands-on lab</td>
+                  <td>1+ per week</td>
+                  <td>Lab completion notes + screenshot</td>
+                </tr>
+                <tr>
+                  <td>Comparison matrix</td>
+                  <td>1 per week</td>
+                  <td>Service or pattern decision table</td>
+                </tr>
+                <tr>
+                  <td>Mock/self-check</td>
+                  <td>1 weekend block</td>
+                  <td>Score + corrective action list</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="labs">
       <div class="container grid-2">
         <article class="card">
@@ -718,14 +491,14 @@
 
         <article class="card">
           <h2>Mini project blueprint</h2>
-          <p class="muted">Treat one small project as your proof of understanding.</p>
+          <p class="muted">Treat one small project as your proof of understanding and architecture maturity.</p>
           <ul>
-            <li>Problem: answer questions from a curated knowledge base</li>
-            <li>UI: simple chat or query interface with clean user flow</li>
-            <li>Backend: prompt orchestration and response handling</li>
-            <li>Data: indexed documents prepared for retrieval</li>
-            <li>AI layer: retrieval + grounding + generated response</li>
-            <li>Governance: logging, safety review, and usage monitoring</li>
+            <li><strong>Scenario:</strong> enterprise assistant answering questions from controlled documents</li>
+            <li><strong>Services:</strong> App UI + API + Azure OpenAI + Azure AI Search + storage</li>
+            <li><strong>Flow:</strong> ingest documents → chunk/index → retrieve → generate grounded answer</li>
+            <li><strong>Architecture decisions:</strong> prompt strategy, chunking rules, fallback behavior, citation style</li>
+            <li><strong>Operations:</strong> logging, evaluation loop, safety controls, and cost monitoring</li>
+            <li><strong>Output artifacts:</strong> architecture diagram, README, demo script, and risk register</li>
           </ul>
         </article>
       </div>
@@ -734,35 +507,34 @@
     <section id="resources">
       <div class="container grid-2">
         <article class="card">
-          <h2>Resource strategy</h2>
+          <h2>Official references (primary sources)</h2>
           <div class="resource-list">
             <div class="resource">
-              <strong>Official Microsoft Learn content</strong>
-              <small>Your primary source for current terminology, guided exercises, and exam-aligned framing.</small>
+              <strong><a href="https://learn.microsoft.com/credentials/certifications/azure-ai-engineer/" target="_blank" rel="noopener noreferrer">Azure AI Engineer certification and skills guide</a></strong>
+              <small>Use this as the canonical exam scope reference.</small>
             </div>
             <div class="resource">
-              <strong>Azure architecture and product videos</strong>
-              <small>Use Microsoft event sessions and platform walkthroughs to improve mental models and service understanding.</small>
+              <strong><a href="https://learn.microsoft.com/azure/ai-services/" target="_blank" rel="noopener noreferrer">Azure AI services documentation</a></strong>
+              <small>Core service behavior, limits, and implementation guidance.</small>
             </div>
             <div class="resource">
-              <strong>Curated GitHub sample repositories</strong>
-              <small>Study Azure AI Search, Azure OpenAI, and intelligent app templates to see real integration patterns.</small>
+              <strong><a href="https://learn.microsoft.com/azure/ai-foundry/openai/" target="_blank" rel="noopener noreferrer">Azure OpenAI documentation</a></strong>
+              <small>Model deployment, prompt design, safety, and enterprise usage patterns.</small>
             </div>
             <div class="resource">
-              <strong>Personal study notes and comparison sheets</strong>
-              <small>Your own summaries are critical for retention, revision speed, and scenario recall.</small>
+              <strong><a href="https://learn.microsoft.com/azure/search/" target="_blank" rel="noopener noreferrer">Azure AI Search documentation</a></strong>
+              <small>RAG grounding, indexing, and hybrid/vector retrieval patterns.</small>
             </div>
           </div>
         </article>
 
         <article class="card">
-          <h2>Weekly deliverables</h2>
+          <h2>Reference usage policy</h2>
           <ul>
-            <li>One architecture summary for the week</li>
-            <li>One hands-on lab or walkthrough completion note</li>
-            <li>One comparison matrix for similar services or patterns</li>
-            <li>One short revision checkpoint with self-assessment</li>
-            <li>One question set or mock review during the weekend</li>
+            <li>Treat official Microsoft Learn and product docs as the source of truth.</li>
+            <li>Use this portal for planning, synthesis, and execution tracking.</li>
+            <li>When conflicts appear, always follow the latest official documentation.</li>
+            <li>Document date/version of important notes to reduce stale assumptions.</li>
           </ul>
         </article>
       </div>
@@ -794,11 +566,34 @@
       </div>
     </section>
 
+    <section id="act">
+      <div class="container grid-2">
+        <article class="milestone">
+          <h2>ACT: next PDCA iteration</h2>
+          <ul>
+            <li>Convert weak-topic list into next week's Plan backlog.</li>
+            <li>Prioritize one architecture decision area (RAG quality, security, or cost).</li>
+            <li>Add one new lab and one new scenario walk-through in each cycle.</li>
+            <li>Re-baseline readiness score every 2 weeks using mock/self-check results.</li>
+          </ul>
+        </article>
+        <article class="milestone">
+          <h2>Future expansion placeholders</h2>
+          <ul>
+            <li>Mock exam tracker and score history</li>
+            <li>Structured notes repository and revision index</li>
+            <li>Issue tracking for weak topics and remediation tasks</li>
+            <li>Simple changelog section for portal updates</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section class="footer">
       <div class="container">
         <div class="footer-note">
           <h3>About this GitHub Pages update</h3>
-          <p class="muted">This page now contains real, structured study content tailored for the AB-731 repository instead of placeholder-style content. It presents a professional landing experience suitable for ongoing GitHub Pages publishing and future expansion.</p>
+          <p class="muted">This page now applies a full PDCA (Plan-Do-Check-Act) learning loop with guided onboarding, architecture decision support, measurable execution, and iteration planning for AB-731 preparation.</p>
           <p class="muted">Repository: <a href="https://github.com/upendra25312/AB-731">upendra25312/AB-731</a></p>
         </div>
       </div>
