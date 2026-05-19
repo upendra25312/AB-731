@@ -35,9 +35,9 @@ a { color: var(--secondary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible,
 .btn:focus-visible {
-  outline: 2px solid var(--warning);
+  outline: 2px solid #60a5fa;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px rgba(7,17,31,0.95);
+  box-shadow: 0 0 0 2px rgba(7,17,31,0.95), 0 0 0 5px rgba(255,255,255,0.9);
 }
 
     .container {
@@ -310,30 +310,35 @@ a:focus-visible,
 .check-icon {
   width: 26px;
   height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--success);
-      color: #032115;
-      font-weight: 800;
-      flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--success);
+  color: #032115;
+  font-weight: 800;
+  flex: 0 0 auto;
   margin-top: 2px;
 }
 
-.ordered {
+.check-icon--pdca {
+  background: linear-gradient(135deg, #1d4ed8, #0f766e);
+  color: #ffffff;
+}
+
+ol {
   margin: 0;
   padding-left: 18px;
 }
 
-.ordered li {
+ol li {
   margin-bottom: 10px;
 }
 
 .resource-list {
   display: grid;
-      gap: 14px;
-      margin-top: 14px;
-    }
+  gap: 14px;
+  margin-top: 14px;
+}
 
     .resource {
       padding: 16px 18px;
@@ -342,9 +347,9 @@ a:focus-visible,
       background: rgba(255,255,255,0.05);
     }
 
-    .resource small {
-      display: block;
-      color: var(--muted);
+.help-text {
+  display: block;
+  color: var(--muted);
   margin-top: 6px;
 }
 
@@ -366,6 +371,14 @@ table {
   border-collapse: collapse;
   min-width: 520px;
   background: rgba(255,255,255,0.03);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 th, td {

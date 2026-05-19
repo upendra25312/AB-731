@@ -27,7 +27,7 @@
         <a href="#progress">Progress</a>
         <a href="#labs">Labs</a>
         <a href="#resources">Resources</a>
-        <a href="#act">Act</a>
+        <a href="#act">Act &amp; Iterate</a>
       </nav>
     </div>
   </header>
@@ -83,11 +83,11 @@
           </div>
           <div class="resource">
             <strong>Suggested weekly rhythm</strong>
-            <small>Weekdays: 60 to 90 minutes of focused study. Weekends: 3 to 4 hours for labs, design review, architecture notes, and self-testing.</small>
+            <small class="help-text">Weekdays: 60 to 90 minutes of focused study. Weekends: 3 to 4 hours for labs, design review, architecture notes, and self-testing.</small>
           </div>
           <div class="resource">
             <strong>Recommended output each week</strong>
-            <small>One architecture note, one service comparison sheet, one guided lab, and one short revision checkpoint.</small>
+            <small class="help-text">One architecture note, one service comparison sheet, one guided lab, and one short revision checkpoint.</small>
           </div>
         </aside>
       </div>
@@ -95,7 +95,7 @@
 
     <section>
       <div class="container trust-note">
-        <strong>Trust note:</strong> This is an independent AB-731 study portal maintained in GitHub.
+        <strong>Trust note:</strong> This is an independent AB-731 study portal maintained on GitHub.
         Microsoft Learn and official Azure documentation remain the primary source of truth for exam scope, service behavior, and feature updates.
       </div>
     </section>
@@ -104,14 +104,14 @@
       <div class="container grid-2">
         <article class="card">
           <h2>Start here (guided onboarding)</h2>
-          <ol class="ordered">
-            <li><strong>Anchor on official scope:</strong> Open the AB-731 skills-measured page and map your current confidence.</li>
+          <ol>
+            <li><strong>Anchor on official scope:</strong> Open the <a href="https://learn.microsoft.com/credentials/certifications/azure-ai-engineer/" target="_blank" rel="noopener noreferrer">Azure AI Engineer certification guide</a> and map your current confidence.</li>
             <li><strong>Create your study workspace:</strong> Keep notes, weekly outcomes, and architecture decisions in this repository.</li>
             <li><strong>Set an 8-week cadence:</strong> Weekdays for concepts, weekends for labs and review.</li>
             <li><strong>Run one weekly check:</strong> Record wins, risks, and next actions before moving forward.</li>
           </ol>
           <div class="actions">
-            <a class="btn btn-primary" href="#pdca">Apply PDCA now</a>
+            <a class="btn btn-primary" href="#pdca">View PDCA framework</a>
             <a class="btn btn-secondary" href="#roadmap">See weekly plan</a>
           </div>
         </article>
@@ -119,19 +119,19 @@
           <h2>PDCA method for AB-731 preparation</h2>
           <div class="checklist">
             <div class="check">
-              <div class="check-icon">P</div>
+              <div class="check-icon check-icon--pdca">P</div>
               <div><strong>Plan:</strong> choose weekly objectives, expected outcomes, and evidence artifacts.</div>
             </div>
             <div class="check">
-              <div class="check-icon">D</div>
+              <div class="check-icon check-icon--pdca">D</div>
               <div><strong>Do:</strong> complete guided labs, architecture notes, and one scenario comparison.</div>
             </div>
             <div class="check">
-              <div class="check-icon">C</div>
+              <div class="check-icon check-icon--pdca">C</div>
               <div><strong>Check:</strong> self-score weak areas, review mistakes, and validate against official docs.</div>
             </div>
             <div class="check">
-              <div class="check-icon">A</div>
+              <div class="check-icon check-icon--pdca">A</div>
               <div><strong>Act:</strong> adjust next-week priorities, backlog unresolved topics, and iterate.</div>
             </div>
           </div>
@@ -267,18 +267,19 @@
             <h3>Pattern choice: when to use what</h3>
             <div class="table-wrap">
               <table>
+                <caption>Architecture pattern comparison for AB-731 scenario design</caption>
                 <thead>
                   <tr>
-                    <th>Pattern</th>
-                    <th>Best for</th>
-                    <th>Tradeoff</th>
+                    <th scope="col">Pattern</th>
+                    <th scope="col">Best for</th>
+                    <th scope="col">Tradeoff</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>Prompt-only</td>
                     <td>Fast prototypes with no enterprise knowledge base</td>
-                    <td>Higher hallucination risk for domain-specific Q&amp;A</td>
+                    <td>Higher risk of inaccurate domain-specific answers without grounded data</td>
                   </tr>
                   <tr>
                     <td>RAG</td>
@@ -429,11 +430,12 @@
           <h2>Measurable weekly deliverables</h2>
           <div class="table-wrap">
             <table>
+              <caption>Weekly measurable outputs for PDCA execution</caption>
               <thead>
                 <tr>
-                  <th>Deliverable</th>
-                  <th>Target</th>
-                  <th>Evidence</th>
+                  <th scope="col">Deliverable</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Evidence</th>
                 </tr>
               </thead>
               <tbody>
@@ -511,19 +513,19 @@
           <div class="resource-list">
             <div class="resource">
               <strong><a href="https://learn.microsoft.com/credentials/certifications/azure-ai-engineer/" target="_blank" rel="noopener noreferrer">Azure AI Engineer certification and skills guide</a></strong>
-              <small>Use this as the canonical exam scope reference.</small>
+              <small class="help-text">Use this as the canonical exam scope reference.</small>
             </div>
             <div class="resource">
               <strong><a href="https://learn.microsoft.com/azure/ai-services/" target="_blank" rel="noopener noreferrer">Azure AI services documentation</a></strong>
-              <small>Core service behavior, limits, and implementation guidance.</small>
+              <small class="help-text">Core service behavior, limits, and implementation guidance.</small>
             </div>
             <div class="resource">
               <strong><a href="https://learn.microsoft.com/azure/ai-foundry/openai/" target="_blank" rel="noopener noreferrer">Azure OpenAI documentation</a></strong>
-              <small>Model deployment, prompt design, safety, and enterprise usage patterns.</small>
+              <small class="help-text">Model deployment, prompt design, safety, and enterprise usage patterns.</small>
             </div>
             <div class="resource">
               <strong><a href="https://learn.microsoft.com/azure/search/" target="_blank" rel="noopener noreferrer">Azure AI Search documentation</a></strong>
-              <small>RAG grounding, indexing, and hybrid/vector retrieval patterns.</small>
+              <small class="help-text">RAG grounding, indexing, and hybrid/vector retrieval patterns.</small>
             </div>
           </div>
         </article>
